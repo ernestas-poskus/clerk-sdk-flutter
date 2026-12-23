@@ -41,7 +41,13 @@ enum _AuthState {
 @immutable
 class ClerkAuthentication extends StatefulWidget {
   /// Constructs a new [ClerkAuthentication].
-  const ClerkAuthentication({super.key});
+  const ClerkAuthentication({
+    super.key,
+    this.showHeaderLogo = true,
+  });
+
+  /// Whether to show the remote application logo inside [ClerkPanelHeader].
+  final bool showHeaderLogo;
 
   @override
   State<ClerkAuthentication> createState() => _ClerkAuthenticationState();
@@ -80,6 +86,7 @@ class _ClerkAuthenticationState extends State<ClerkAuthentication>
         mainAxisSize: MainAxisSize.min,
         children: [
           ClerkPanelHeader(
+            showLogo: widget.showHeaderLogo,
             title: _state.isSigningIn
                 ? localizations.signInTo(display.applicationName)
                 : localizations.signUpTo(display.applicationName),
@@ -88,7 +95,7 @@ class _ClerkAuthenticationState extends State<ClerkAuthentication>
                 : localizations.welcomePleaseFillInTheDetailsToGetStarted,
           ),
           Padding(
-            padding: horizontalPadding32,
+            padding: horizontalPadding24,
             child: Column(
               children: [
                 if (authState.env.hasOauthStrategies) ...[
@@ -146,9 +153,9 @@ class _BottomPortion extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        verticalMargin12,
+        verticalMargin16,
         Padding(
-          padding: horizontalPadding32,
+          padding: horizontalPadding24,
           child: Text.rich(
             TextSpan(
               children: [
@@ -163,8 +170,10 @@ class _BottomPortion extends StatelessWidget {
                   text: state.isSigningIn
                       ? localizations.signUp
                       : localizations.signIn,
-                  style: themeExtension.styles.subheading
-                      .copyWith(color: themeExtension.colors.accent),
+                  style: themeExtension.styles.subheading.copyWith(
+                    color: themeExtension.colors.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
                   recognizer: TapGestureRecognizer()..onTap = onChange,
                 ),
               ],
